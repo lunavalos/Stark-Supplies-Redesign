@@ -1,0 +1,16 @@
+# Next.js Dependencies
+node_modules/
+
+# Next.js Build
+.next/
+out/
+build/
+dist/
+
+# Env files
+.env
+.env*.local
+
+# Cache & Logs
+*.log
+.turbo/

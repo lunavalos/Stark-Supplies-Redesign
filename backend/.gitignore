@@ -1,0 +1,26 @@
+# Node Dependencies
+node_modules/
+
+# Next.js Build
+.next/
+out/
+build/
+dist/
+
+# SQLite Databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+payload.db
+
+# User Uploads
+media/*
+!media/.gitkeep
+
+# Env files
+.env
+.env*.local
+
+# Cache & Logs
+*.log

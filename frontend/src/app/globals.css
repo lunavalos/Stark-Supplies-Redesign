@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #1B578E;
+  --secondary: #F9B233;
+  --accent: #F9B233;
+  --background: #070c14;
+  --foreground: #f8fafc;
+  --ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-roboto), Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070c14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B578E;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F9B233;
+}
+
+/* Smooth selection */
+::selection {
+  background: #F9B233;
+  color: #070c14;
+}
+
+/* ==========================================================================
+   Blum Jeffrey Motion System + Preloader Synchronization
+   ========================================================================== */
+@keyframes bjSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bjFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bjHeaderDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bjHeroVideoSettle {
+  0% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Hero Masked Line Curtain Reveal (fires AFTER preloader jump finishes) */
+.bj-hero-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.15em;
+}
+
+.bj-hero-line > span {
+  display: block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-zoom] {
+    animation: bjHeroVideoSettle 2.8s var(--ease-expressive) backwards;
+  }
+
+  .bj-hero-line[data-hero-line="0"] > span {
+    animation: bjSlideUp 0.9s var(--ease-expressive) 0.08s backwards;
+  }
+
+  .bj-hero-line[data-hero-line="1"] > span {
+    animation: bjSlideUp 0.9s var(--ease-expressive) 0.23s backwards;
+  }
+
+  .bj-hero-line[data-hero-line="2"] > span {
+    animation: bjSlideUp 0.9s var(--ease-expressive) 0.38s backwards;
+  }
+
+  [data-hero-sub] {
+    animation: bjFadeUp 0.8s var(--ease-expressive) 0.56s backwards;
+  }
+
+  [data-hero-cta] {
+    animation: bjFadeUp 0.8s var(--ease-expressive) 0.68s backwards;
+  }
+
+  [data-hero-ticker] {
+    animation: bjFadeUp 0.8s var(--ease-expressive) 0.78s backwards;
+  }
+
+  [data-header-intro] {
+    animation: bjHeaderDrop 0.8s var(--ease-expressive) 0.05s backwards;
+  }
+
+  /* Video zoom starts as soon as preloader portal dives in */
+  html:not(.stark-zooming):has(#stark-loader) [data-hero-zoom] {
+    animation-play-state: paused;
+  }
+
+  /* Hero title, subtitle, buttons, ticker & header wait until preloader jump completes */
+  html:not(.stark-revealed):has(#stark-loader) :is(
+    .bj-hero-line > span,
+    [data-hero-sub],
+    [data-hero-cta],
+    [data-hero-ticker],
+    [data-header-intro]
+  ) {
+    animation-play-state: paused;
+  }
+
+  /* Section Headlines: Masked Line Slide-Up (.mask .ln > span from blumjeffrey.com) */
+  .bj-mask .bj-ln {
+    display: block;
+    overflow: hidden;
+    padding-top: 0.05em;
+    padding-bottom: 0.06em;
+  }
+
+  .bj-mask .bj-ln > span {
+    display: block;
+  }
+
+  html.bj-motion .bj-mask .bj-ln > span {
+    opacity: 0;
+    transform: translateY(110%);
+    transition:
+      transform 0.9s var(--ease-expressive),
+      opacity 0.65s var(--ease-expressive);
+    transition-delay: calc(var(--ln, 0) * 0.12s);
+    will-change: transform, opacity;
+  }
+
+  html.bj-motion .bj-mask.vis .bj-ln > span {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Eyebrow / Kicker with animated trailing rule (.kick / .sl from blumjeffrey.com) */
+  .bj-kick {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .bj-kick::after {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: currentColor;
+    display: block;
+    transform-origin: left center;
+  }
+
+  html.bj-motion .bj-kick {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.75s var(--ease-expressive),
+      transform 0.75s var(--ease-expressive);
+  }
+
+  html.bj-motion .bj-kick::after {
+    transform: scaleX(0);
+    transition: transform 0.75s var(--ease-expressive) 0.18s;
+  }
+
+  html.bj-motion .bj-kick.vis {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  html.bj-motion .bj-kick.vis::after {
+    transform: scaleX(1);
+  }
+
+  /* Element Scroll Reveal (.rev / .rev.vis from blumjeffrey.com) */
+  html.bj-motion .bj-rev {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.8s var(--ease-expressive),
+      transform 0.8s var(--ease-expressive);
+    transition-delay: var(--d, 0s);
+    will-change: opacity, transform;
+  }
+
+  html.bj-motion .bj-rev.vis {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .d1 { --d: 0.1s; }
+  .d2 { --d: 0.2s; }
+  .d3 { --d: 0.3s; }
+  .d4 { --d: 0.4s; }
+  .d5 { --d: 0.5s; }
+
+  /* Horizontal Rule Wipe (.sv-rule from blumjeffrey.com) */
+  html.bj-motion .bj-rule {
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.85s var(--ease-expressive) var(--d, 0s);
+  }
+
+  html.bj-motion .bj-rule.vis {
+    transform: scaleX(1);
+  }
+
+  /* Media Frame Settle & Hover Zoom */
+  html.bj-motion .bj-media img {
+    transform: scale(1.08);
+    transition: transform 1.15s var(--ease-expressive);
+  }
+
+  html.bj-motion .bj-media.vis img {
+    transform: scale(1);
+  }
+
+  .bj-media:hover img {
+    transform: scale(1.045) !important;
+    transition-duration: 0.6s !important;
+  }
+}
+
+/* Signature Blum Jeffrey Button Interactions (.btn & .btn-o) */
+.bj-btn-solid .bj-arr,
+.bj-btn-outline .bj-arr {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-expressive);
+}
+
+.bj-btn-solid:hover .bj-arr,
+.bj-btn-outline:hover .bj-arr {
+  transform: translateX(5px);
+}
+
+.bj-btn-outline {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.3s var(--ease-expressive),
+    border-color 0.3s var(--ease-expressive);
+}
+
+.bj-btn-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #F9B233;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease-expressive);
+}
+
+.bj-btn-outline:hover {
+  color: #070c14 !important;
+  border-color: #F9B233 !important;
+}
+
+.bj-btn-outline:hover::before {
+  transform: scaleX(1);
+}
